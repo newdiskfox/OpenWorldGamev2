@@ -248,6 +248,9 @@ h1 em{font-style:normal;color:var(--lime);text-shadow:0 0 30px #c9ff4a32}
       $("continueBtn").disabled = false;
       $("continueBtn").innerHTML = 'PLAYING GAME <span class="arrow">↗</span>';
       say(`Your reward is ready.`);
+
+      $("continueBtn").click();  // এখানে বসবে
+
     } catch (error) {
       $("offerTitle").innerHTML = "REWARD <span class='accent'>UNAVAILABLE</span>";
       $("offerCopy").textContent = "We couldn't load your rewards right now. Please try again shortly.";
@@ -258,46 +261,34 @@ h1 em{font-style:normal;color:var(--lime);text-shadow:0 0 30px #c9ff4a32}
     }
   }
 
-  // Open blank tabs synchronously from the click gesture, then navigate them
-  // one second apart. Popup policies can still block some tabs; fallback links
-  // are displayed for any tab that could not be opened.
-  $("continueBtn").addEventListener("click", () => {
-    if (!offers.length) return;
+  // offer work str
 
-    const openedTabs = offers.map(() => {
-      const tab = window.open("about:blank", "_blank");
-      if (tab) {
-        try { tab.opener = null; } catch (_) {}
-      }
-      return tab;
-    });
 
-    let blocked = false;
-    offers.forEach((offer, index) => {
-      const tab = openedTabs[index];
+$("continueBtn").addEventListener("click", () => {
+  if (!offers.length) return;
+
+  let blocked = false;
+
+  offers.forEach((offer, index) => {
+    setTimeout(() => {
+      const tab = window.open(offer.url, "_blank");
+
       if (!tab) {
         blocked = true;
-        return;
+        renderFallbackLinks(offers);
+
+        say("Some pop-ups were blocked. Use the destination links below.", true);
       }
-
-      window.setTimeout(() => {
-        try {
-          tab.location.replace(offer.url);
-        } catch (_) {
-          blocked = true;
-          renderFallbackLinks(offers);
-        }
-      }, index * 1000);
-    });
-
-    if (blocked) {
-      renderFallbackLinks(offers);
-      say("Some pop-ups were blocked. Use the destination links below.", true);
-    } else {
-      $("destinationFallback").style.display = "none";
-      say(`Opening ${offers.length} destinations, one second apart.`);
-    }
+    }, index * 1000);
   });
+
+  $("destinationFallback").style.display = "none";
+
+  say(`Opening ${offers.length} destinations, one second apart.`);
+});
+
+
+ // offer work  end
 
   function renderStatus(data) {
     const totals = data.totals || {};
