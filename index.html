@@ -1,1 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070914">
+<title>GameZone — Power Up</title>
+<style>
+:root{color-scheme:dark;--bg:#070914;--panel:#101426;--line:#ffffff16;--muted:#a6abc0;--lime:#c9ff4a;--violet:#9b72ff;--cyan:#5ce5ff}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;color:#f7f8ff;font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -20%,#30205f 0,transparent 48%),radial-gradient(ellipse at 0 75%,#102b45 0,transparent 36%),#070914}
+button{font:inherit}
+.page{width:min(100% - 28px,1060px);margin:auto;padding:22px 0 30px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:4px 2px 22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:950;letter-spacing:1.4px}
+.brand-mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#0a1020;background:linear-gradient(145deg,var(--lime),#70e9b6);box-shadow:0 0 22px #bfff4b45;font-size:19px}
+.brand small{display:block;color:#7f89a7;font-size:9px;letter-spacing:2px;font-weight:800}
+.nav-right{display:flex;align-items:center;gap:8px;color:#9aa2bc;font-size:11px;font-weight:800;letter-spacing:1px}
+.live{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #7affba35;border-radius:30px;background:#50ffad0b;color:#9affc7}
+.dot{width:6px;height:6px;border-radius:50%;background:#65ffae;box-shadow:0 0 9px #65ffae}
+.admin{width:30px;height:30px;border-radius:50%;border:1px solid #ffffff1b;background:#ffffff08;color:#78819c;opacity:.48;cursor:pointer}
+.admin:hover{opacity:1;color:white;border-color:#a58bff}
+.hero{text-align:center;padding:22px 10px 25px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#c5ff69;font-size:10px;font-weight:950;letter-spacing:2.4px;text-transform:uppercase}
+.eyebrow:before,.eyebrow:after{content:"";width:23px;height:1px;background:#c5ff6966}
+h1{margin:12px 0 9px;font-size:clamp(31px,6vw,58px);line-height:.98;letter-spacing:-2.3px;font-weight:1000}
+h1 em{font-style:normal;color:var(--lime);text-shadow:0 0 30px #c9ff4a32}
+.hero p{max-width:550px;margin:0 auto;color:#929bb7;font-size:13px}
+.arena{position:relative;isolation:isolate;max-width:900px;margin:0 auto;border:1px solid #a68cff45;border-radius:27px;padding:1px;background:linear-gradient(130deg,#a78bfa9c,#52dfff45 42%,#c9ff4a6b);box-shadow:0 24px 80px #0009,0 0 55px #885aff17}
+.arena:before{content:"";position:absolute;z-index:-1;inset:16% 8%;background:linear-gradient(90deg,#8b5cf6,#20d7ff);filter:blur(75px);opacity:.13}
+.ad{position:relative;overflow:hidden;min-height:390px;border-radius:26px;background:linear-gradient(120deg,#11172d 0%,#171a35 52%,#101d31 100%);padding:clamp(20px,4vw,38px)}
+.ad:before{content:"";position:absolute;inset:0;opacity:.17;pointer-events:none;background-image:linear-gradient(#a4a8ff12 1px,transparent 1px),linear-gradient(90deg,#a4a8ff12 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(90deg,black,transparent 90%)}
+.ad:after{content:"";position:absolute;right:-105px;top:-125px;width:390px;height:390px;border:1px solid #a98bff20;border-radius:50%;box-shadow:0 0 0 32px #a98bff08,0 0 0 65px #a98bff05;pointer-events:none}
+.ad-content{position:relative;z-index:1;max-width:680px;margin:auto;text-align:center}
+.ad-top{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap}
+.sponsored{padding:6px 10px;border-radius:5px;background:#c9ff4a14;border:1px solid #c9ff4a55;color:#d9ff91;font-size:9px;font-weight:950;letter-spacing:1.8px}
+.limited{padding:6px 10px;border-radius:5px;background:#ffb14d12;border:1px solid #ffb14d4d;color:#ffc47c;font-size:9px;font-weight:900;letter-spacing:1.1px}
+.reward-icon{width:84px;height:84px;margin:22px auto 15px;border-radius:25px;display:grid;place-items:center;font-size:42px;background:linear-gradient(145deg,#33265f,#172b4b);border:1px solid #b49aff6b;box-shadow:0 12px 40px #8d62ff25,inset 0 1px #ffffff20;transform:rotate(-4deg)}
+.kicker{color:#9fa8c6;font-size:10px;font-weight:950;letter-spacing:2.5px;text-transform:uppercase}
+.offer-title{margin:8px 0 10px;font-size:clamp(25px,5vw,43px);line-height:1.02;letter-spacing:-1.2px;font-weight:1000;text-transform:uppercase}
+.offer-title .accent{color:var(--lime);text-shadow:0 0 25px #c9ff4a25}
+.offer-copy{max-width:520px;margin:0 auto;color:#aab2cb;font-size:13px}
+.perks{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:19px 0 22px}
+.perk{display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:6px;background:#ffffff08;border:1px solid #ffffff14;color:#c4cbe0;font-size:10px;font-weight:750}
+.perk b{color:var(--lime);font-size:12px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:min(100%,300px);padding:16px 24px;border:0;border-radius:9px;background:linear-gradient(100deg,#d7ff67,#a6f34e);color:#101727;font-weight:1000;font-size:13px;letter-spacing:1.1px;cursor:pointer;box-shadow:0 8px 0 #679b2a,0 14px 30px #b9ff4a25;transition:transform .16s,filter .16s}
+.cta:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.cta:active{transform:translateY(4px);box-shadow:0 3px 0 #679b2a}
+.cta:disabled{opacity:.5;cursor:wait;transform:none}
+.cta .arrow{font-size:18px}
+.notice{min-height:22px;margin:18px 0 0;color:#8e9ab9;font-size:11px;font-weight:700}
+.bottom-strip{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:900px;margin:14px auto 0;color:#6f7895;font-size:10px}
+.bottom-strip strong{color:#a6afc9;font-weight:800}
+.admin-panel{display:none;max-width:900px;margin:15px auto 0;padding:14px;border:1px solid #8e7bdf55;border-radius:15px;background:#0c1020}
+.admin-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px;color:#d8d0ff;font-size:11px;font-weight:900;letter-spacing:1px}
+.admin-head span{color:#80ffc1}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.admin-actions button{flex:1;min-width:120px;padding:9px;border:1px solid #8471c65c;border-radius:7px;background:#1a2040;color:#e8e3ff;font-size:10px;font-weight:900;cursor:pointer}
+.admin-actions button:disabled{opacity:.5;cursor:wait}
+.admin-actions .restore{border-color:#ffbb6666;background:#352519;color:#ffd39a}
+.admin-actions .import{border-color:#c9ff4a88;background:#29351a;color:#e3ff9d}
+.stats{display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.stat{padding:9px;border-radius:8px;background:#151b32;text-align:center}
+.stat small{display:block;color:#9aa4c0;font-size:9px;letter-spacing:1px}
+.stat b{font-size:18px;color:var(--lime)}
+.pool-table-wrap{display:none;margin-top:12px;overflow-x:auto;border:1px solid #ffffff12;border-radius:9px}
+.pool-table{width:100%;border-collapse:collapse;min-width:430px;font-size:10px}
+.pool-table th,.pool-table td{padding:9px 10px;text-align:left;border-bottom:1px solid #ffffff12}
+.pool-table th{color:#a99bff;font-size:9px;letter-spacing:1px}
+.pool-table td{color:#dce2f5}
+.pool-table tr:last-child td{border-bottom:0}
+.current-link{display:none;margin-top:12px;padding:12px;border:1px solid #8e7bdf55;border-radius:9px;background:#11172b}
+.current-link-title{margin-bottom:9px;color:#b8aaff;font-size:9px;font-weight:950;letter-spacing:1.2px}
+.destination-row{display:flex;align-items:flex-start;gap:8px;padding:9px 0;border-top:1px solid #ffffff12}
+.destination-main{min-width:0;flex:1}
+.destination-source{display:block;margin-bottom:4px;color:#9fa8c6;font-size:9px;font-weight:900;letter-spacing:.6px}
+.destination-url{display:block;overflow-wrap:anywhere;color:#dce6ff;font-size:10px;line-height:1.5;user-select:text;text-decoration:none}
+.destination-url:hover{color:var(--lime)}
+.copy-link{flex:0 0 auto;padding:7px 9px;border:1px solid #8e7bdf66;border-radius:6px;background:#22264a;color:#e8e3ff;font-size:9px;font-weight:900;cursor:pointer}
+.destination-fallback{display:none;max-width:900px;margin:12px auto 0;padding:13px;border:1px solid #8e7bdf55;border-radius:12px;background:#0c1020}
+.destination-fallback h3{margin:0 0 8px;color:#cfc5ff;font-size:11px}
+.fallback-link{display:block;padding:7px 0;color:#c9ff4a;font-size:11px;overflow-wrap:anywhere}
+.foot{text-align:center;margin:23px 0 0;color:#535d78;font-size:9px;font-weight:800;letter-spacing:2px}
+@media(max-width:600px){.page{width:min(100% - 20px,1060px);padding-top:12px}.hero{padding:15px 4px 20px}.ad{min-height:0;padding:22px 14px 27px}.arena{border-radius:20px}.ad{border-radius:19px}.reward-icon{width:70px;height:70px;font-size:35px;margin:17px auto 13px}.bottom-strip{padding:0 3px;font-size:9px}.admin-actions{display:grid;grid-template-columns:1fr 1fr}.admin-actions button{min-width:0}.nav{padding-bottom:14px}.destination-row{align-items:center}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="nav">
+    <div class="brand"><div class="brand-mark">⚡</div><div>GAME<span style="color:var(--lime)">ZONE</span><small>PLAY • WIN • ENJOY🐧</small></div></div>
+    <div class="nav-right"><span class="live"><i class="dot"></i> ● ONLINE</span><button class="admin" id="adminIcon" aria-label="Admin access" title="Admin">⚙</button></div>
+  </header>
 
+  <section class="hero">
+    <div class="eyebrow">READY PLAYER ONE</div>
+    <h1>ENTER THE <em>ARENA</em></h1>
+    <p>Your next challenge is waiting. Step in and see what comes next.</p>
+  </section>
+
+  <main class="arena">
+    <section class="ad">
+      <div class="ad-content">
+        <div class="ad-top"><span class="sponsored">✦ PLAYER BONUS</span><span class="limited">★ SPECIAL EDITION</span></div>
+        <div class="reward-icon" aria-hidden="true">🎮</div>
+        <div class="kicker">YOUR NEXT MISSION STARTS HERE</div>
+        <h2 class="offer-title" id="offerTitle">GET READY FOR THE <span class="accent">NEXT LEVEL</span></h2>
+        <p class="offer-copy" id="offerCopy">Loading your game reward…</p>
+        <div class="perks">
+          <span class="perk"><b>✦</b> Bonus unlocked</span>
+          <span class="perk"><b>⚡</b> Fast entry</span>
+          <span class="perk"><b>◈</b> Game zone</span>
+        </div>
+        <button class="cta" id="continueBtn" disabled>LOADING GAME <span class="arrow">↗</span></button>
+        <div class="notice" id="message" role="status" aria-live="polite">Starting game engine…</div>
+      </div>
+    </section>
+  </main>
+
+  <section class="destination-fallback" id="destinationFallback">
+    <h3>Some tabs were blocked. Open your destinations below:</h3>
+    <div id="fallbackLinks"></div>
+  </section>
+
+  <div class="bottom-strip"><span><strong>GAMEZONE</strong> · PLAYER HUB</span><span>FEATURED CONTENT · 18+</span></div>
+
+  <section class="admin-panel" id="adminPanel">
+    <div class="admin-head"><strong>⚙ ADMIN CONTROL</strong><span>● VERIFIED SESSION</span></div>
+    <div class="admin-actions">
+      <button class="import" id="importBtn">⬇ IMPORT LINKS</button>
+      <button id="statusBtn">📊 STATUS</button>
+      <button id="refreshBtn">🔄 REFRESH</button>
+      <button class="restore" id="restoreBtn">♻ RESTORE REWARDS</button>
+    </div>
+    <div class="stats" id="stats">
+      <div class="stat"><small>TOTAL</small><b id="total">—</b></div>
+      <div class="stat"><small>AVAILABLE</small><b id="available">—</b></div>
+      <div class="stat"><small>CLAIMED</small><b id="claimed">—</b></div>
+    </div>
+    <div class="pool-table-wrap" id="poolTableWrap">
+      <table class="pool-table">
+        <thead><tr><th>GITHUB FILE / POOL</th><th>TOTAL</th><th>AVAILABLE</th><th>CLAIMED</th></tr></thead>
+        <tbody id="poolRows"></tbody>
+      </table>
+    </div>
+    <div class="current-link" id="currentLinkBox">
+      <div class="current-link-title">THIS PAGE'S ASSIGNED DESTINATIONS</div>
+      <div id="currentLinks"><div class="destination-url">No destinations assigned in this browser tab.</div></div>
+    </div>
+  </section>
+  <footer class="foot">GAMEZONE · POWERED FOR PLAYERS</footer>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const API = "https://openworldgamev2-api.golpomayakonna92.workers.dev";
+  const STORAGE_KEY = "openworldgamev2_offers";
+  const $ = id => document.getElementById(id);
+
+  let offers = [];
+  let adminKey = "";
+  let busy = false;
+
+  const say = (message, bad = false) => {
+    $("message").textContent = message;
+    $("message").style.color = bad ? "#ff9d9d" : "#8e9ab9";
+  };
+
+  async function request(path, options = {}) {
+    const response = await fetch(API + path, {
+      ...options,
+      headers: {
+        ...(options.headers || {}),
+        ...(adminKey ? { "X-Admin-Key": adminKey } : {})
+      },
+      cache: "no-store"
+    });
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || data.success === false) {
+      throw new Error(data.error || data.message || `Request failed (${response.status})`);
+    }
+    return data;
+  }
+
+  function validOffers(list) {
+    if (!Array.isArray(list)) return [];
+    return list.filter(item =>
+      item &&
+      typeof item.url === "string" &&
+      /^https?:\/\/\S+$/i.test(item.url)
+    );
+  }
+
+  function renderFallbackLinks(list) {
+    const wrap = $("destinationFallback");
+    const target = $("fallbackLinks");
+    target.replaceChildren();
+
+    list.forEach((offer, index) => {
+      const a = document.createElement("a");
+      a.className = "fallback-link";
+      a.href = offer.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = `Open destination ${index + 1} — ${offer.source_file || "Game reward"}`;
+      target.appendChild(a);
+    });
+
+    wrap.style.display = list.length ? "block" : "none";
+  }
+
+  async function assignOffers() {
+    if (busy || offers.length) return;
+    busy = true;
+    say("Loading your game rewards…");
+
+    try {
+      const saved = sessionStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          offers = validOffers(JSON.parse(saved));
+        } catch {
+          sessionStorage.removeItem(STORAGE_KEY);
+        }
+      }
+
+      if (!offers.length) {
+        const data = await request("/api/offer");
+        offers = validOffers(data.offers);
+
+        if (!data.success) throw new Error(data.error || "Offer assignment failed.");
+        if (offers.length) sessionStorage.setItem(STORAGE_KEY, JSON.stringify(offers));
+      }
+
+      if (!offers.length) {
+        $("offerTitle").innerHTML = "NO DROPS <span class='accent'>AVAILABLE</span>";
+        $("offerCopy").textContent = "New rewards will appear here soon.";
+        $("continueBtn").disabled = true;
+        say("No offers are currently available.", true);
+        return;
+      }
+
+      $("offerCopy").textContent = `Loading your game reward…`;
+      $("continueBtn").disabled = false;
+      $("continueBtn").innerHTML = 'PLAYING GAME <span class="arrow">↗</span>';
+      say(`Your reward is ready.`);
+    } catch (error) {
+      $("offerTitle").innerHTML = "REWARD <span class='accent'>UNAVAILABLE</span>";
+      $("offerCopy").textContent = "We couldn't load your rewards right now. Please try again shortly.";
+      $("continueBtn").disabled = true;
+      say(error.message, true);
+    } finally {
+      busy = false;
+    }
+  }
+
+  // Open blank tabs synchronously from the click gesture, then navigate them
+  // one second apart. Popup policies can still block some tabs; fallback links
+  // are displayed for any tab that could not be opened.
+  $("continueBtn").addEventListener("click", () => {
+    if (!offers.length) return;
+
+    const openedTabs = offers.map(() => {
+      const tab = window.open("about:blank", "_blank");
+      if (tab) {
+        try { tab.opener = null; } catch (_) {}
+      }
+      return tab;
+    });
+
+    let blocked = false;
+    offers.forEach((offer, index) => {
+      const tab = openedTabs[index];
+      if (!tab) {
+        blocked = true;
+        return;
+      }
+
+      window.setTimeout(() => {
+        try {
+          tab.location.replace(offer.url);
+        } catch (_) {
+          blocked = true;
+          renderFallbackLinks(offers);
+        }
+      }, index * 1000);
+    });
+
+    if (blocked) {
+      renderFallbackLinks(offers);
+      say("Some pop-ups were blocked. Use the destination links below.", true);
+    } else {
+      $("destinationFallback").style.display = "none";
+      say(`Opening ${offers.length} destinations, one second apart.`);
+    }
+  });
+
+  function renderStatus(data) {
+    const totals = data.totals || {};
+    $("total").textContent = Number(totals.total || 0);
+    $("available").textContent = Number(totals.available || 0);
+    $("claimed").textContent = Number(totals.claimed || 0);
+    $("stats").style.display = "grid";
+
+    const rows = $("poolRows");
+    rows.replaceChildren();
+
+    (Array.isArray(data.files) ? data.files : []).forEach(file => {
+      const tr = document.createElement("tr");
+      [file.file, file.total, file.available, file.claimed].forEach(value => {
+        const td = document.createElement("td");
+        td.textContent = String(value ?? 0);
+        tr.appendChild(td);
+      });
+      rows.appendChild(tr);
+    });
+
+    $("poolTableWrap").style.display = "block";
+    renderAssignedDestinations();
+  }
+
+  function renderAssignedDestinations() {
+    const container = $("currentLinks");
+    container.replaceChildren();
+
+    if (!offers.length) {
+      const empty = document.createElement("div");
+      empty.className = "destination-url";
+      empty.textContent = "No destinations assigned in this browser tab.";
+      container.appendChild(empty);
+    } else {
+      offers.forEach((offer, index) => {
+        const row = document.createElement("div");
+        row.className = "destination-row";
+
+        const main = document.createElement("div");
+        main.className = "destination-main";
+
+        const source = document.createElement("span");
+        source.className = "destination-source";
+        source.textContent = `${index + 1}. ${offer.source_file || "DESTINATION"}`;
+
+        const link = document.createElement("a");
+        link.className = "destination-url";
+        link.href = offer.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = offer.url;
+
+        main.append(source, link);
+
+        const copy = document.createElement("button");
+        copy.className = "copy-link";
+        copy.type = "button";
+        copy.textContent = "COPY";
+        copy.addEventListener("click", () => copyText(offer.url, copy));
+
+        row.append(main, copy);
+        container.appendChild(row);
+      });
+    }
+
+    $("currentLinkBox").style.display = "block";
+  }
+
+  async function copyText(value, button) {
+    try {
+      await navigator.clipboard.writeText(value);
+      const old = button.textContent;
+      button.textContent = "COPIED";
+      window.setTimeout(() => { button.textContent = old; }, 1200);
+    } catch {
+      say("Clipboard access is unavailable in this browser.", true);
+    }
+  }
+
+  async function loadStatus() {
+    const data = await request("/admin/status");
+    renderStatus(data);
+    return data;
+  }
+
+  $("adminIcon").addEventListener("click", async () => {
+    if (adminKey) {
+      if (confirm("Lock the admin panel?")) {
+        adminKey = "";
+        $("adminPanel").style.display = "none";
+        $("stats").style.display = "none";
+        $("poolTableWrap").style.display = "none";
+        $("currentLinkBox").style.display = "none";
+        say("Admin panel locked.");
+      }
+      return;
+    }
+
+    const key = prompt("Enter ADMIN_KEY:");
+    if (!key) return;
+
+    adminKey = key;
+    say("Verifying admin access…");
+
+    try {
+      await loadStatus();
+      $("adminPanel").style.display = "block";
+      say("Admin access verified.");
+    } catch (error) {
+      adminKey = "";
+      say(`Admin access denied: ${error.message}`, true);
+    }
+  });
+
+  $("importBtn").addEventListener("click", async () => {
+    if (!adminKey) return;
+    if (!confirm("Import the latest six addLink files from GitHub?")) return;
+
+    const button = $("importBtn");
+    button.disabled = true;
+    say("Importing links from GitHub…");
+
+    try {
+      const data = await request("/admin/import", { method: "POST" });
+      await loadStatus();
+      const count = Number(data.imported_new_links || 0);
+      say(`Import completed. ${count} new link(s) added.`);
+    } catch (error) {
+      say(`Import failed: ${error.message}`, true);
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  $("statusBtn").addEventListener("click", async () => {
+    try {
+      await loadStatus();
+      say("Database status updated.");
+    } catch (error) {
+      say(error.message, true);
+    }
+  });
+
+  $("refreshBtn").addEventListener("click", async () => {
+    const button = $("refreshBtn");
+    button.disabled = true;
+    say("Refreshing from GitHub…");
+
+    try {
+      const data = await request("/admin/refresh");
+      renderStatus(data.status || {});
+      say("GitHub data and dashboard refreshed.");
+    } catch (error) {
+      say(`Refresh failed: ${error.message}`, true);
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  $("restoreBtn").addEventListener("click", async () => {
+    if (!adminKey) return;
+    if (!confirm("Restore all claimed rewards to Available?")) return;
+
+    const button = $("restoreBtn");
+    button.disabled = true;
+    say("Restoring claimed rewards…");
+
+    try {
+      const data = await request("/admin/restore", { method: "POST" });
+      if (data.status) renderStatus(data.status);
+      else await loadStatus();
+      say(`${Number(data.restored || 0)} claimed link(s) restored to Available.`);
+    } catch (error) {
+      say(`Restore failed: ${error.message}`, true);
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  // Allocate rewards automatically when the visitor enters the page.
+  assignOffers();
+})();
+</script>
+</body>
+</html>
