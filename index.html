@@ -277,14 +277,14 @@ $("continueBtn").addEventListener("click", () => {
         blocked = true;
         renderFallbackLinks(offers);
 
-        say("Some pop-ups were blocked. Use the destination links below.", true);
+        say("Some pop-ups were blocked.", true);
       }
     }, index * 1000);
   });
 
-  $("destinationFallback").style.display = "none";
+  // $("destinationFallback").style.display = "none";
 
-  say(`Opening ${offers.length} destinations, one second apart.`);
+  // say(`Opening ${offers.length} destinations, one second apart.`);
 });
 
 
